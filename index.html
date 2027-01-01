@@ -32,12 +32,12 @@ html,body{margin:0;height:100%;background:#14110f;color:#f3ead6;overflow:hidden;
 (async()=>{
 const d=document.getElementById('d'),t=document.getElementById('t'),b=document.querySelector('#b i'),no=m=>{d.className='no';t.textContent=m};
 if(!window.crypto||!crypto.subtle||!window.Blob||!Blob.prototype.arrayBuffer)return no('افتح الرابط في كروم أو سفاري عشان يشتغل.');
-const gz='DecompressionStream'in window,size=[2293413,2994530][gz?0:1],got=[0,0],say=()=>{const k=Math.min(99,Math.floor((got[0]+got[1])/size*100));b.style.width=k+'%';t.textContent='تحميل '+k+'%'};
+const gz='DecompressionStream'in window,size=[2293418,2994531][gz?0:1],got=[0,0],say=()=>{const k=Math.min(99,Math.floor((got[0]+got[1])/size*100));b.style.width=k+'%';t.textContent='تحميل '+k+'%'};
 const take=async(u,j)=>{for(let i=0;;i++){const c=new AbortController();let z=0;const w=()=>{clearTimeout(z);z=setTimeout(()=>c.abort(),12000)};try{
  w();const r=await fetch(u,{signal:c.signal});if(!r.ok)throw 0;const P=[];got[j]=0;
  if(r.body&&r.body.getReader){const g=r.body.getReader();for(;;){const{done,value}=await g.read();if(done)break;w();P.push(value);got[j]+=value.length;say()}}else P.push(await r.arrayBuffer());
  clearTimeout(z);return new Uint8Array(await new Blob(P).arrayBuffer())}catch(e){clearTimeout(z);if(i>7)throw e;await new Promise(q=>setTimeout(q,600*(i+1)))}}};
-let L;try{L=await Promise.all([take((gz?'p':'q')+'.bin?402f359c',0),take('f/d1b3c46f86b6.bin',1)])}catch(e){return no('ما وصل كامل. تأكد من النت وافتح الرابط مرة ثانية.')}
+let L;try{L=await Promise.all([take((gz?'p':'q')+'.bin?c567252a',0),take('f/d1b3c46f86b6.bin',1)])}catch(e){return no('ما وصل كامل. تأكد من النت وافتح الرابط مرة ثانية.')}
 let p,c;try{const k=await crypto.subtle.importKey('raw',Uint8Array.from(atob('qsBH9H2gd9U18z14F0LTnA'.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);[p,c]=await Promise.all(L.map(x=>crypto.subtle.decrypt({name:'AES-GCM',iv:x.subarray(0,12)},k,x.subarray(12))))}catch(e){return no('ما فتح. حدّث الصفحة وجرّب مرة ثانية.')}
 b.style.width='100%';t.textContent='يفتح';
 const s=gz?await new Response(new Blob([p]).stream().pipeThrough(new DecompressionStream('gzip'))).text():new TextDecoder().decode(p);
